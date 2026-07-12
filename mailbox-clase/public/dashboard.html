@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Mailbox de la Clase</title>
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <main class="page-shell dashboard-shell">
+    <section id="loginView" class="card main-card">
+      <div class="mascot-wrap small-mascot" aria-hidden="true">
+        <img class="cat-mascot" src="gato-panzon.png" alt="">
+      </div>
+
+      <div class="header-group">
+        <p class="eyebrow">Administracion</p>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Ingresa la clave para revisar las preguntas anonimas.</p>
+      </div>
+
+      <form id="loginForm" class="form">
+        <div class="field">
+          <label for="password">Clave</label>
+          <input type="password" id="password" name="password" placeholder="Clave del dashboard" required>
+        </div>
+        <button type="submit" class="button primary-button">Entrar</button>
+        <p id="loginMessage" class="message" aria-live="polite"></p>
+      </form>
+
+      <a class="text-link" href="index.html">Volver al formulario</a>
+      <p class="credit">Creado por Kathia Cid</p>
+    </section>
+
+    <section id="dashboardView" class="dashboard-container hidden">
+      <div class="dashboard-header card">
+        <div>
+          <p class="eyebrow">Administracion</p>
+          <h1>Preguntas anonimas</h1>
+          <p id="questionCount" class="subtitle">Cargando preguntas...</p>
+        </div>
+        <div class="actions">
+          <a class="button secondary-button" href="index.html">Volver al formulario</a>
+          <button id="logoutButton" class="button ghost-button" type="button">Cerrar sesion</button>
+        </div>
+      </div>
+
+      <p id="dashboardMessage" class="message dashboard-message" aria-live="polite"></p>
+      <div id="questionsList" class="questions-list"></div>
+
+      <div class="dashboard-header card" style="margin-top: 36px;">
+        <div>
+          <p class="eyebrow">Competencia</p>
+          <h2>Café Juan Valdez</h2>
+          <p class="subtitle">Registra el progreso de los alumnos (máx 3 puntos).</p>
+        </div>
+      </div>
+
+      <div class="card question-card" style="margin-top: 18px;">
+        <form id="coffeeForm" class="form">
+          <div class="field">
+            <label for="studentName">Nombre del alumno</label>
+            <select id="studentName" required>
+              <option value="" disabled selected>Selecciona un alumno...</option>
+              <option value="Allison Barra">Allison Barra</option>
+              <option value="Angelo Sánchez">Angelo Sánchez</option>
+              <option value="Benjamín Cataldo">Benjamín Cataldo</option>
+              <option value="Constanza Aravena">Constanza Aravena</option>
+              <option value="Damari Escobar">Damari Escobar</option>
+              <option value="Esteban Díaz">Esteban Díaz</option>
+              <option value="Francisco Travisany">Francisco Travisany</option>
+              <option value="Jaime Huaiquillán">Jaime Huaiquillán</option>
+              <option value="Javiera Norambuena">Javiera Norambuena</option>
+              <option value="Javiera Herreros">Javiera Herreros</option>
+              <option value="Joaquín Díaz">Joaquín Díaz</option>
+              <option value="Juan Mestre">Juan Mestre</option>
+              <option value="Luis Paria">Luis Paria</option>
+              <option value="Lis Bennett">Lis Bennett</option>
+              <option value="Macarena Díaz">Macarena Díaz</option>
+              <option value="Macarena Salazar">Macarena Salazar</option>
+              <option value="Marco Castro">Marco Castro</option>
+              <option value="Margarita Valencia">Margarita Valencia</option>
+              <option value="María Fernández">María Fernández</option>
+              <option value="Pilar Lizama">Pilar Lizama</option>
+              <option value="Renata Fica">Renata Fica</option>
+              <option value="Tania Sáez">Tania Sáez</option>
+              <option value="Vania Montenegro">Vania Montenegro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Puntaje obtenido</label>
+            <div class="score-selector">
+              <label><input type="radio" name="studentScore" value="1" required> 1 punto</label>
+              <label><input type="radio" name="studentScore" value="2"> 2 puntos</label>
+              <label><input type="radio" name="studentScore" value="3"> 3 puntos</label>
+            </div>
+          </div>
+          <button type="submit" id="coffeeSubmitButton" class="button primary-button">Guardar progreso</button>
+          <p id="coffeeMessage" class="message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="adminCompetitorList" class="questions-list" style="margin-top: 18px;"></div>
+
+      <p class="credit dashboard-credit">Creado por Kathia Cid</p>
+    </section>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
